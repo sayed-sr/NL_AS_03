@@ -67,61 +67,12 @@ drawSQL link: **<PASTE YOUR drawSQL VIEWABLE LINK HERE>**
 
 ![ERD](./erd.png)
 
-```mermaid
-erDiagram
-    users  ||--o{ events   : "organizes (1:N / N:1)"
-    users  ||--o{ bookings : "makes (1:N / N:1)"
-    events ||--o{ bookings : "receives (1:N / N:1)"
-    users {
-        bigint id PK
-        varchar name
-        varchar email UK
-        varchar password
-        varchar role "default attendee"
-        timestamptz created_at
-        timestamptz updated_at
-    }
-    events {
-        bigint id PK
-        varchar title
-        text description
-        varchar category
-        timestamptz date
-        varchar location
-        int total_seats "> 0"
-        int available_seats "0..total_seats"
-        numeric price "2 dp, >= 0"
-        bigint organizer_id FK
-        timestamptz created_at
-        timestamptz updated_at
-    }
-    bookings {
-        bigint id PK
-        bigint event_id FK
-        bigint attendee_id FK
-        int tickets_booked ">= 1"
-        numeric total_price "2 dp"
-        varchar status "confirmed|cancelled"
-        timestamptz created_at
-        timestamptz updated_at
-    }
-```
 
 ## SQL Queries (`queries.sql`)
 - **Query 1 – Booking history:** `INNER JOIN` of bookings, users (the attendee) and events. It returns all 15 bookings, including cancelled ones, ordered by booking ID. Total price is the stored booking total, so price changes do not affect it.
 - **Query 2 – Events with no booking history:** `NOT EXISTS` checks that no row in `bookings` has that event ID, whatever its status. Event 106 has only a cancelled booking, so it is correctly excluded. Result: events 103 and 105.
 - **Query 3 – Available tech events:** `WHERE category = 'tech' AND available_seats > 0 AND date >= '2027-02-01 09:00:00+06'` with `ORDER BY date, id`. The cutoff is fixed and inclusive, so event 103 appears; event 104 has no seats; event 106 starts too early.
 - **Query 4 – Ticket sales and revenue:** filters `status = 'confirmed'` with `WHERE`, groups by `e.id, e.title` (so two "SQL Bootcamp" events stay separate), keeps groups with `HAVING COUNT(b.id) > 2`, and uses `COUNT` and `SUM`. Ordered by revenue descending, then event ID ascending.
-
-All outputs were run in PostgreSQL against the sample data and match the expected results.
-
-## How to run
-```bash
-createdb eventhive
-psql -d eventhive -f schema.sql
-psql -d eventhive -f seed.sql      # optional sample data
-psql -d eventhive -f queries.sql
-```
 
 ## Viva Video
 Link: **<PASTE YOUR PUBLIC VIDEO LINK HERE>**
