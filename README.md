@@ -63,7 +63,7 @@ EventHive is an event booking system. This project contains the PostgreSQL datab
 Users ↔ events attendance is **M:N**, resolved through `bookings`.
 
 ## ERD
-drawSQL link: **<PASTE YOUR drawSQL VIEWABLE LINK HERE>**
+drawSQL link: **https://drawsql.app/teams/sayed-hq/diagrams/nl-as-03**
 
 ![ERD](./erd.png)
 
@@ -75,7 +75,7 @@ drawSQL link: **<PASTE YOUR drawSQL VIEWABLE LINK HERE>**
 - **Query 4 – Ticket sales and revenue:** filters `status = 'confirmed'` with `WHERE`, groups by `e.id, e.title` (so two "SQL Bootcamp" events stay separate), keeps groups with `HAVING COUNT(b.id) > 2`, and uses `COUNT` and `SUM`. Ordered by revenue descending, then event ID ascending.
 
 ## Viva Video
-Link: **<PASTE YOUR PUBLIC VIDEO LINK HERE>**
+Link: [https://drive.google.com/drive/folders/1fpfaGYf1t9ZiYSH861NtNNq2MHyV_3rc?usp=sharing](https://drive.google.com/drive/folders/1fpfaGYf1t9ZiYSH861NtNNq2MHyV_3rc?usp=sharing)
 
 ## Conclusion
 The design keeps three simple tables, uses `bookings` as the bridge for attendance, and enforces the business rules (seat limits, price snapshot, cancellation, organizer rule) inside the database. Because of this, the four reports stay correct when data changes.
